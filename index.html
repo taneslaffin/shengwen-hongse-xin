@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141010">
+<title>声纹里的红色信 · 我很好，请勿挂念</title>
+<meta name="description" content="以革命先辈战地家书为史料原型，聆听历史书信、留下当代心声，用声纹完成一场跨越九十年的情感共鸣。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ===== 全局背景层：飘落信纸碎片 + 暗角 + 纸纹 ===== -->
+<canvas id="fragments" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===== 顶栏 ===== -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" id="backBtn" type="button" aria-label="返回上一页" title="返回上一页" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>返回</span>
+    </button>
+    <button class="brand" data-go="0" aria-label="回到首页">
+      <span class="brand-seal">信</span>
+      <span class="brand-text">
+        <b>声纹里的红色信</b>
+        <i>我很好，请勿挂念</i>
+      </span>
+    </button>
+  </div>
+  <div class="topbar-right">
+    <span class="local-badge" title="录音与留言默认只保存在本机浏览器">● 本地存储 · 不上传</span>
+    <button class="ghost-btn" id="openNav">目录</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================
+       模块 0 · 首页 Landing
+       ============================================================ -->
+  <section class="screen is-active" id="screen-0" data-screen="0">
+    <div class="hero">
+      <p class="hero-kicker">1934 — 2026 · 纸短情长</p>
+      <h1 class="hero-title">声纹里的红色信</h1>
+      <p class="hero-sub">我很好，请勿挂念<span class="sep">｜</span>纸短情长，跨越时空的家国告白</p>
+      <p class="hero-lead">
+        烽火岁月里，革命先辈在枪林弹雨中写下家书，一句“一切安好，请勿挂念”背后，是生死未卜的战场。
+        九十载岁月流转，今天的我们，也常常对家人说着那句“我很好”。在这里，聆听历史书信，写下你未曾说出口的心里话，
+        <em>以声为纹，以信为桥</em>。
+      </p>
+
+      <!-- 可长按拆封的信封 -->
+      <div class="envelope-stage">
+        <div class="envelope" id="envelope" role="button" tabindex="0"
+             aria-label="长按红色封蜡 1.2 秒拆开这封信">
+          <div class="env-letter" id="envLetter">
+            <span class="env-letter-line">我很好</span>
+            <span class="env-letter-line">请勿挂念</span>
+          </div>
+          <div class="env-body">
+            <div class="env-flap"></div>
+            <div class="env-edge"></div>
+            <div class="env-seal" id="envSeal">
+              <span>信</span>
+              <svg class="press-ring" id="pressRing" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-bg" cx="50" cy="50" r="44"></circle>
+                <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="44"></circle>
+              </svg>
+            </div>
+          </div>
+          <div class="env-shadow"></div>
+        </div>
+        <p class="press-hint" id="pressHint">长按封蜡 1.2 秒 · 拆信</p>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-red" data-go="1">📜 烽火尺素 · 历史原信</button>
+        <button class="btn btn-paper" data-go="2">✍️ 人间寸言 · 当代心声</button>
+        <button class="btn btn-gold" data-go="3">🔗 声纹交汇 · 跨时空对语</button>
+        <button class="btn btn-darkred" data-go="4">🤖 见字如面 · AI先辈叙谈</button>
+      </div>
+
+      <p class="hero-note">
+        本作品史料取自公开出版文献，AI 虚拟形象为艺术演绎，非历史真实人物。
+        你的录音与文字默认仅保存在本机浏览器，不上传服务器；如申请公开，须主动授权并经人工审核。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       模块 1 · 烽火尺素 · 历史原信
+       ============================================================ -->
+  <section class="screen" id="screen-1" data-screen="1">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <div>
+          <h2 class="sec-title">📜 烽火尺素 · 历史原信</h2>
+          <p class="sec-desc">档案库房里，纸页泛黄，字迹却仍烫手。点击任意一封家书，展开它的原文摘录与来路。</p>
+        </div>
+      </div>
+
+      <div class="letter-tabs" id="letterTabs" role="tablist"></div>
+      <p class="tab-hint" id="tabHint"><span>新收录 · 真人原声</span><button type="button" id="ymHint">赵一曼 1936 年致子信 →</button></p>
+      <div class="letter-grid" id="letterGrid"></div>
+
+      <div class="sec-foot">
+        <p class="tiny">史料说明：本页书信文本据公开出版的红色家书文献整理，标注为“摘录”者为节选呈现；正式使用请以权威版本逐字核校。</p>
+        <button class="btn btn-gold" data-go="2">看完烽火家书，去往当代人的心里话 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       模块 2 · 人间寸言 · 当代心声
+       ============================================================ -->
+  <section class="screen" id="screen-2" data-screen="2">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <div>
+          <h2 class="sec-title">✍️ 人间寸言 · 当代心声</h2>
+          <p class="sec-desc">就像当年先辈写下平安，如今的我们，也常常对家人报喜不报忧。那些藏在“我很好”背后、来不及诉说的心事，你可以留在这里。</p>
+        </div>
+      </div>
+
+      <div class="paper-panel">
+        <div class="paper-corner tl"></div><div class="paper-corner tr"></div>
+        <div class="paper-corner bl"></div><div class="paper-corner br"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="selfText">📝 文字写寸言</label>
+          <textarea id="selfText" class="writer" maxlength="200"
+            placeholder="例如：妈，我在这边挺好的。工作有点累，但同事都照顾我，你别担心。……"></textarea>
+          <div class="field-meta"><span id="charCount">0 / 200</span><span>不必完整，一句也好</span></div>
+        </div>
+
+        <div class="rec-box">
+          <div class="rec-head">
+            <span class="field-label">🎤 录音留声</span>
+            <span class="rec-timer" id="recTimer">最长 10 秒</span>
+          </div>
+          <canvas class="wave wave-rec" id="recWave" height="110"></canvas>
+          <div class="rec-actions">
+            <button class="btn btn-red btn-sm" id="recBtn">● 开始录音</button>
+            <span class="rec-status" id="recStatus">录音仅存本机，可随时重录或删除</span>
+          </div>
+          <div class="audio-preview" id="recPreviewWrap" hidden>
+            <audio id="audioPreview" controls preload="metadata"></audio>
+            <button class="ghost-btn" id="recDel">删除录音</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-paper" id="saveLocal">💾 本地保存</button>
+          <button class="btn btn-gold" data-go="3">➡ 去往跨时空声纹对话</button>
+        </div>
+
+        <div class="consent">
+          <label class="check">
+            <input type="checkbox" id="consent">
+            <span>🔏 申请公开入馆：我自愿授权，将以上内容匿名公开展示（需人工审核后才会进入公共档案馆）</span>
+          </label>
+          <button class="btn btn-darkred btn-sm" id="submitPublic">提交审核</button>
+        </div>
+
+        <p class="strong-note">本信件不会自动发送给你的家人，所有内容由你自己掌握。</p>
+      </div>
+
+      <div class="sec-foot">
+        <p class="tiny">注明：当代生活中的疲惫与压力，与革命战争年代的生死风险并不等同。此处只做情感的并置与互相理解，不做等价类比。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       模块 3 · 声纹交汇 · 跨时空对语
+       ============================================================ -->
+  <section class="screen" id="screen-3" data-screen="3">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <div>
+          <h2 class="sec-title">🔗 声纹交汇 · 跨时空对语</h2>
+          <p class="sec-desc">跨越九十余年光阴，一句“请勿挂念”，完成一场无声的相逢。不是与先辈直接对话，是两代人的牵挂在此处共鸣。</p>
+        </div>
+      </div>
+
+      <div class="track-stage" id="mergeStage">
+        <div class="track track-gold" id="trackGold">
+          <div class="track-head">
+            <span class="track-tag">金色 · 历史之声</span>
+            <span class="track-src">1936 · 赵一曼致子信（真人朗读）</span>
+          </div>
+          <canvas class="wave" id="histWave" height="130"></canvas>
+          <p class="track-quote" id="histText">“母亲不用千言万语来教育你，就用实行来教育你。”</p>
+          <button class="btn btn-gold btn-sm" id="histPlay">▶ 播放历史之声</button>
+        </div>
+
+        <div class="track-mid" aria-hidden="true"><span>声纹之上 · 九十载</span></div>
+
+        <div class="track track-red" id="trackRed">
+          <div class="track-head">
+            <span class="track-tag">朱砂 · 我的心声</span>
+            <span class="track-src" id="mySrc">本人录制 / 书写（仅存本机）</span>
+          </div>
+          <canvas class="wave" id="myWave" height="130"></canvas>
+          <p class="track-quote" id="myText">还没有留下你的心声。</p>
+          <button class="btn btn-red btn-sm" id="myPlay" disabled>🎙 播放我的心声</button>
+        </div>
+
+        <div class="merge-veil" id="mergeVeil" aria-hidden="true">
+          <canvas id="mergedWave" height="240"></canvas>
+          <p class="merge-tip" id="mergeTip">两条声纹正在靠近……</p>
+        </div>
+      </div>
+
+      <div class="merge-actions" id="mergeActions" hidden>
+        <button class="btn btn-gold" data-go="6">🖼 生成纪念信笺卡片</button>
+        <button class="btn btn-paper" data-go="2">🔁 重新录制心声</button>
+        <button class="btn btn-darkred" data-go="4">🤝 去见字如面，对话先辈</button>
+      </div>
+
+      <div class="sec-foot">
+        <p class="tiny" id="mergeHint">先播放历史之声，再播放你的心声；两段声音都结束后，声纹会自动向中间靠拢、交汇融合。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       模块 4 · 见字如面 · AI先辈叙谈
+       ============================================================ -->
+  <section class="screen" id="screen-4" data-screen="4">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <div>
+          <h2 class="sec-title">🤖 见字如面 · AI先辈叙谈</h2>
+          <p class="sec-desc">油灯微弱，窑洞里很静。这里的“他”由史料原型演绎而来，只谈这封家书与它的年代。</p>
+        </div>
+      </div>
+
+      <div class="cave">
+        <div class="lamp" aria-hidden="true"><i></i></div>
+        <div class="cave-figure" aria-hidden="true">
+          <svg viewBox="0 0 260 340" role="img" aria-label="AI艺术演绎的红军战士剪影">
+            <defs>
+              <linearGradient id="figGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5a1c17"/>
+                <stop offset="55%" stop-color="#2c1210"/>
+                <stop offset="100%" stop-color="#140b09"/>
+              </linearGradient>
+              <radialGradient id="figRim" cx="24%" cy="18%" r="80%">
+                <stop offset="0%" stop-color="#e08a4a" stop-opacity=".4"/>
+                <stop offset="100%" stop-color="#e08a4a" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="130" cy="332" rx="96" ry="8" fill="#000" opacity=".5"/>
+            <!-- 简易木桌 -->
+            <path d="M18 300h224v36H18z" fill="#251411"/>
+            <path d="M18 300h224v5H18z" fill="#5a2b20" opacity=".65"/>
+            <!-- 身躯 -->
+            <path d="M64 302c0-62 12-94 34-106l32-10 32 10c22 12 34 44 34 106z" fill="url(#figGrad)"/>
+            <path d="M64 302c0-62 12-94 34-106l32-10 32 10c22 12 34 44 34 106z" fill="url(#figRim)"/>
+            <!-- 领口 -->
+            <path d="M112 196l18 24 18-24" fill="none" stroke="#7d241c" stroke-width="5"/>
+            <!-- 脖颈与头部 -->
+            <path d="M114 176h32v26h-32z" fill="#4a1713"/>
+            <ellipse cx="130" cy="146" rx="30" ry="32" fill="#5e1b17"/>
+            <!-- 红军帽 -->
+            <path d="M100 138c0-22 13-36 30-36s30 14 30 36z" fill="#6d221c"/>
+            <path d="M96 138h68l5 8H91z" fill="#3c1210"/>
+            <path d="M130 118l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z" fill="#d9b44a"/>
+            <!-- 双臂 -->
+            <path d="M92 232c-8 20-10 38-6 52" fill="none" stroke="#3c1210" stroke-width="16" stroke-linecap="round"/>
+            <path d="M168 232c10 16 16 30 18 46" fill="none" stroke="#3c1210" stroke-width="16" stroke-linecap="round"/>
+            <!-- 桌上的信与笔 -->
+            <path d="M152 276l46-10 8 26-46 10z" fill="#d9c49c"/>
+            <path d="M158 286l30-7M160 293l28-6" stroke="#9a7a52" stroke-width="2" stroke-linecap="round"/>
+            <path d="M148 290l26-26" stroke="#c9a227" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          </svg>
+        </div>
+
+        <div class="ai-body">
+          <p class="ai-warning">
+            ⚠️ AI形象为基于公开史料艺术演绎，并非历史真实人物，请勿当作史实原件。以下回答均标注史料依据，不编造剧情与原文。
+          </p>
+
+          <div class="ai-tabs">
+            <button class="ai-tab is-active" data-mode="read">📜 读信叙话（优先）</button>
+            <button class="ai-tab" data-mode="ask">💬 自由提问</button>
+          </div>
+
+          <div class="ai-panel" id="aiReadPanel">
+            <div class="preset-list" id="presetList"></div>
+          </div>
+
+          <div class="ai-panel" id="aiAskPanel" hidden>
+            <div class="ask-row">
+              <input id="askInput" type="text" maxlength="60" placeholder="只能问这封家书与相关历史，例如：于都是什么地方？">
+              <button class="btn btn-red btn-sm" id="askSend">发送</button>
+            </div>
+            <p class="tiny">提问范围仅限家书内容、书写年代与长征相关史实；涉及虚构情节、私人隐私或与史料无关的问题，将不予回答。</p>
+          </div>
+
+          <div class="ai-answer" id="aiAnswer">
+            <p class="ai-placeholder">油灯下，他抬起头：“你想先听哪一段？”</p>
+          </div>
+
+          <div class="ai-actions">
+            <button class="ghost-btn" id="aiSpeak">▶ 语音播报这段回答</button>
+            <button class="ghost-btn" data-go="3">← 回到声纹交汇</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       模块 5 · 红色声纹史料档案馆
+       ============================================================ -->
+  <section class="screen" id="screen-5" data-screen="5">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <div>
+          <h2 class="sec-title">📚 红色声纹史料档案馆</h2>
+          <p class="sec-desc">一边是经授权的匿名当代声信，一边是一封信走过的路。历史与现实，在这里各有一间展柜。</p>
+        </div>
+      </div>
+
+      <div class="arch-tabs">
+        <button class="arch-tab is-active" data-tab="gallery">公开声信馆藏</button>
+        <button class="arch-tab" data-tab="trace">书信溯源｜一封信走过的路</button>
+        <button class="arch-tab" data-tab="photos">家书手迹｜画信与面孔</button>
+      </div>
+
+      <div class="arch-panel" id="galleryPanel">
+        <div class="gallery-bar">
+          <p class="tiny">仅展示“用户主动授权 + 人工审核通过”的匿名内容；未授权的本地内容不会出现在这里。</p>
+          <button class="btn btn-paper btn-sm" id="randomPick">🎲 随机翻阅</button>
+        </div>
+        <div class="gallery" id="galleryGrid"></div>
+        <div class="pending-note" id="pendingNote" hidden></div>
+      </div>
+
+      <div class="arch-panel" id="tracePanel" hidden>
+        <div class="timeline" id="timeline"></div>
+        <div class="map-wrap">
+          <svg class="trace-map" id="traceMap" viewBox="0 0 720 360" role="img" aria-label="1934年中央红军长征路线示意">
+            <defs>
+              <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c9a227"/>
+                <stop offset="100%" stop-color="#b3282d"/>
+              </linearGradient>
+            </defs>
+            <path class="route" d="M120 250 C 200 210, 240 250, 300 210 S 400 140, 450 170 S 540 120, 600 90"></path>
+            <g class="map-pins" id="mapPins"></g>
+          </svg>
+          <p class="tiny">示意地图 · 仅表达路线关系，不作为地理边界与精确位置依据。</p>
+        </div>
+        <div class="ref-list" id="refList"></div>
+      </div>
+
+      <div class="arch-panel" id="photosPanel" hidden>
+        <div class="gallery-bar">
+          <p class="tiny">画信与手迹：1953年，抗美援朝烈士李征明在朝鲜前线，把想说的话写进画里寄给妹妹。图片为网络公开流传素材，含原平台水印，仅作本演示的氛围呈现；正式发布前请替换为授权版本。</p>
+        </div>
+        <div class="hx-grid" id="photoGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       模块 6 · 纪念信笺导出页
+       ============================================================ -->
+  <section class="screen" id="screen-6" data-screen="6">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">06</span>
+        <div>
+          <h2 class="sec-title">🎁 纪念信笺</h2>
+          <p class="sec-desc">一封没有寄出的信，一段被听见的心声。把这张卡片留给自己，或给家人。</p>
+        </div>
+      </div>
+
+      <div class="card-stage">
+        <canvas id="cardCanvas" width="900" height="1200" aria-label="纪念信笺预览"></canvas>
+      </div>
+
+      <div class="action-row center">
+        <button class="btn btn-gold" id="downloadCard">💾 下载图片保存本地</button>
+        <button class="btn btn-paper" id="copyShare">🔗 复制分享链接</button>
+        <button class="btn btn-darkred" data-go="0" id="restart">🔄 重新体验</button>
+      </div>
+      <p class="tiny center">分享链接只包含卡片文字内容，你的录音始终保留在本机，不会被上传或分享。</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== 目录抽屉 ===== -->
+<div class="sheet-mask" id="navMask" hidden></div>
+<aside class="sheet" id="navSheet" aria-label="页面目录" hidden>
+  <div class="sheet-head">
+    <b>目录</b>
+    <button class="ghost-btn" id="closeNav">关闭</button>
+  </div>
+  <div class="nav-list" id="navList"></div>
+  <p class="tiny">建议按 01 → 02 → 03 的顺序体验，04 / 05 / 06 可随时前往。</p>
+</aside>
+
+<!-- ===== 家书弹窗 ===== -->
+<div class="modal-mask" id="letterMask" hidden></div>
+<div class="modal letter-modal" id="letterModal" hidden role="dialog" aria-modal="true" aria-labelledby="lmTitle">
+  <button class="modal-close" id="lmClose" aria-label="关闭">×</button>
+  <div class="lm-paper">
+    <div class="lm-top">
+      <span class="lm-archive">档案编号 <i id="lmNo">001</i></span>
+      <span class="lm-src" id="lmSource">公开史料</span>
+    </div>
+    <h3 class="lm-title" id="lmTitle">家书</h3>
+    <p class="lm-meta" id="lmMeta"></p>
+    <div class="lm-body" id="lmBody"></div>
+    <canvas class="wave" id="lmWave" height="90"></canvas>
+    <div class="lm-actions">
+      <button class="btn btn-red btn-sm" id="lmListen">🎙 聆听家书朗读</button>
+      <button class="btn btn-darkred btn-sm" id="lmRecord">🎤 录我的读信声</button>
+      <button class="btn btn-gold btn-sm" id="lmCtx">📖 窥见烽火处境</button>
+      <button class="btn btn-paper btn-sm" id="lmSave">🔖 存入档案</button>
+    </div>
+    <p class="tiny" id="lmListenTip">朗读为预录的自然人声；点击「录我的读信声」，你的声音将汇入声纹交汇。</p>
+  </div>
+</div>
+
+<!-- ===== 烽火处境 · 历史影像与史料弹窗 ===== -->
+<div class="modal-mask" id="ctxMask" hidden></div>
+<div class="modal ctx-modal" id="ctxModal" hidden role="dialog" aria-modal="true" aria-labelledby="ctxMTitle">
+  <button class="modal-close" id="ctxModalClose" aria-label="关闭">×</button>
+  <div class="ctxm-head">
+    <b id="ctxMTitle">烽火处境</b>
+    <span class="ctxm-sub">历史影像 · 战争年代的公开纪录片</span>
+  </div>
+  <div class="ctxm-video">
+    <iframe id="ctxIframe" title="战争年代历史影像（bilibili 公开视频）" allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      allow="fullscreen; encrypted-media; picture-in-picture"
+      scrolling="no" frameborder="0" loading="lazy"></iframe>
+  </div>
+  <p class="ctxm-note"><span id="ctxVideoName"></span> · 影像来自公开视频平台，仅作历史学习教育用途；如未加载，<a id="ctxVideoLink" href="#" target="_blank" rel="noopener">点此在 bilibili 新窗口打开</a></p>
+  <div class="ctxm-doc" id="ctxMDoc"></div>
+</div>
+
+<!-- ===== 家书手迹大图弹窗 ===== -->
+<div class="modal-mask" id="photoMask" hidden></div>
+<div class="modal photo-modal" id="photoModal" hidden role="dialog" aria-modal="true" aria-label="家书手迹大图">
+  <button class="modal-close" id="photoClose" aria-label="关闭">×</button>
+  <figure class="hx-figure">
+    <img id="photoBig" alt="">
+    <figcaption id="photoCap"></figcaption>
+  </figure>
+</div>
+
+<!-- ===== 通用信息弹窗 ===== -->
+<div class="modal-mask" id="infoMask" hidden></div>
+<div class="modal info-modal" id="infoModal" hidden role="dialog" aria-modal="true" aria-labelledby="imTitle">
+  <button class="modal-close" id="imClose" aria-label="关闭">×</button>
+  <h3 class="im-title" id="imTitle"></h3>
+  <div class="im-body" id="imBody"></div>
+</div>
+
+<!-- ===== 轻提示 ===== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
